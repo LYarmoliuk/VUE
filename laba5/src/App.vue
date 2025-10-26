@@ -143,14 +143,14 @@ const setFilter = (filter: GenderFilter): void => {
           :class="{ active: currentFilter === 'male' }"
           @click="setFilter('male')"
         >
-          👨 Чоловіки
+          Чоловіки
         </button>
         <button
           class="filter-btn"
           :class="{ active: currentFilter === 'female' }"
           @click="setFilter('female')"
         >
-          👩 Жінки
+          Жінки
         </button>
       </div>
 
@@ -194,7 +194,7 @@ body {
   align-items: stretch;
 }
 
-/* ✅ Тепер на всю ширину */
+
 .app-header {  
   text-align: center;
   margin-bottom: 20px;
@@ -218,7 +218,7 @@ body {
   font-size: 20px;
 }
 
-/* ✅ Також розтягнуто */
+
 .controls {
   background: white;
   border-radius: 20px;
@@ -278,14 +278,12 @@ body {
   font-weight: 800;
 }
 
-/* ✅ 3 в рядок, адаптивно */
 .users-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(400px, 1fr));
   gap: 20px;
 }
 
-/* ✅ Якщо немає користувачів */
 .empty-state {
   text-align: center;
   padding: 120px 40px;
@@ -311,7 +309,7 @@ body {
   font-size: 20px;
 }
 
-/* ✅ Адаптивність */
+/* Адаптивність */
 @media (max-width: 1400px) {
   .users-list {
     grid-template-columns: repeat(2, 1fr);
