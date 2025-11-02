@@ -18,7 +18,6 @@ interface FormErrors {
   birthDate?: string
 }
 
-// Reactive state
 const participants = ref<Participant[]>([])
 const winners = ref<Participant[]>([])
 const formData = ref({
@@ -31,13 +30,11 @@ const formData = ref({
 const errors = ref<FormErrors>({})
 const touched = ref<Record<string, boolean>>({})
 
-// Email regex
+
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-// Phone regex (Ukrainian format)
 const phoneRegex = /^(\+380|380|0)\d{9}$/
 
-// Computed properties
 const isFormValid = computed(() => {
   return (
     formData.value.firstName.trim() !== '' &&
@@ -58,7 +55,6 @@ const availableParticipants = computed(() => {
   return participants.value.filter(p => !winnerIds.has(p.id))
 })
 
-// Validation functions
 const validateField = (field: keyof typeof formData.value) => {
   const value = formData.value[field]
   
@@ -110,7 +106,6 @@ const validateField = (field: keyof typeof formData.value) => {
   }
 }
 
-// Event handlers
 const handleInput = (field: keyof typeof formData.value) => {
   if (touched.value[field]) {
     validateField(field)
@@ -155,7 +150,6 @@ const saveParticipant = () => {
   
   participants.value.push(newParticipant)
   
-  // Clear form without triggering validation
   formData.value = {
     firstName: '',
     lastName: '',
@@ -246,12 +240,11 @@ const removeParticipant = (participantId: string) => {
           </div>
         </div>
         
-        <!-- Registration Form Block -->
         <div class="bg-white rounded-lg shadow-lg p-6">
           <h2 class="text-2xl font-bold text-gray-800 mb-4"> Реєстрація учасника</h2>
           
           <form @submit.prevent="saveParticipant" class="space-y-4">
-            <!-- First Name -->
+            
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 Ім'я *
@@ -269,7 +262,7 @@ const removeParticipant = (participantId: string) => {
               </p>
             </div>
             
-            <!-- Last Name -->
+            
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 Прізвище *
@@ -287,7 +280,7 @@ const removeParticipant = (participantId: string) => {
               </p>
             </div>
             
-            <!-- Email -->
+           
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 Email *
@@ -305,7 +298,7 @@ const removeParticipant = (participantId: string) => {
               </p>
             </div>
             
-            <!-- Phone -->
+            
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 Телефон *
@@ -324,7 +317,7 @@ const removeParticipant = (participantId: string) => {
               </p>
             </div>
             
-            <!-- Birth Date -->
+            
             <div>
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 Дата народження *
@@ -352,7 +345,6 @@ const removeParticipant = (participantId: string) => {
         </div>
       </div>
       
-      <!-- Participants Table Block -->
       <div class="bg-white rounded-lg shadow-lg p-6">
         <h2 class="text-2xl font-bold text-gray-800 mb-4"> Список учасників</h2>
         
@@ -419,7 +411,6 @@ const removeParticipant = (participantId: string) => {
 </template>
 
 <style scoped>
-/* Анімація для нових елементів */
 .fade-enter-active,
 .fade-leave-active {
   transition: all 0.3s ease;
@@ -435,7 +426,6 @@ const removeParticipant = (participantId: string) => {
   transform: translateX(20px);
 }
 
-/* Анімація для кнопок */
 button {
   transition: all 0.2s ease;
 }
@@ -444,7 +434,6 @@ button:active:not(:disabled) {
   transform: scale(0.95);
 }
 
-/* Стилі для таблиці */
 table {
   border-collapse: separate;
   border-spacing: 0;
@@ -458,7 +447,6 @@ tbody tr:hover {
   background-color: rgba(139, 92, 246, 0.05);
 }
 
-/* Стилі для форми */
 input {
   transition: all 0.2s ease;
 }
@@ -468,7 +456,6 @@ input:focus {
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
-/* Анімація для переможців */
 @keyframes winnerPulse {
   0%, 100% {
     transform: scale(1);
@@ -482,18 +469,15 @@ input:focus {
   animation: winnerPulse 2s ease-in-out infinite;
 }
 
-/* Стилі для disabled кнопки */
 button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
 
-/* Градієнт для фону */
 .gradient-bg {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
-/* Тінь для карток */
 .card-shadow {
   box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
 }
